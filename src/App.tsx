@@ -11,6 +11,7 @@ import ShopScreen from "./pages/ShopScreen";
 import ContactScreen from "./pages/ContactScreen";
 import CartScreen from "./pages/CartScreen";
 import AuthScreen from "./pages/AuthScreen";
+import AdminScreen from "./pages/AdminScreen";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
                     <Route path="/shop" element={<ShopScreen />} />
                     <Route path="/contact" element={<ContactScreen />} />
                     <Route path="/cart" element={<CartScreen />} />
+                    <Route path="/admin" element={<AdminScreen />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Layout>

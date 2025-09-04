@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { InfiniteLogo } from '@/components/ui/infinite-logo';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCart } from '@/contexts/CartContext';
+import { supabase } from '@/integrations/supabase/client';
 import { 
   Home, 
   ShoppingBag, 
@@ -24,6 +25,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { getTotalItems } = useCart();
+  const [isAdmin, setIsAdmin] = useState(false);
   
   const navItems = [
     { path: '/', label: 'Home', icon: Home },
@@ -32,7 +34,29 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     { path: '/cart', label: 'Cart', icon: ShoppingCart, badge: getTotalItems() },
   ];
 
-  const adminItems = user ? [
+  useEffect(() => {
+    const checkAdminStatus = async () => {
+      if (!user) {
+        setIsAdmin(false);
+        return;
+      }
+      
+      const { data, error } = await supabase
+        .rpc('get_user_role', { user_id: user.id });
+
+      if (error) {
+        console.error('Error checking admin status:', error);
+        setIsAdmin(false);
+        return;
+      }
+
+      setIsAdmin(data === 'admin');
+    };
+
+    checkAdminStatus();
+  }, [user]);
+
+  const adminItems = isAdmin ? [
     { path: '/admin', label: 'Admin Panel', icon: Settings },
   ] : [];
 
