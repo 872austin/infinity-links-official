@@ -36,8 +36,13 @@ const AdminScreen = () => {
   const checkAdminStatus = async () => {
     if (!user) return;
     
+    // Use a raw query since profiles table is not in types
     const { data, error } = await supabase
-      .rpc('get_user_role', { user_id: user.id });
+      .schema('public')
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single();
 
     if (error) {
       console.error('Error checking admin status:', error);
@@ -45,7 +50,7 @@ const AdminScreen = () => {
       return;
     }
 
-    setIsAdmin(data === 'admin');
+    setIsAdmin(data?.role === 'admin');
     setLoading(false);
   };
 
