@@ -247,9 +247,9 @@ const AdminScreen = () => {
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="watches">Watches</SelectItem>
-                    <SelectItem value="bracelets">Bracelets</SelectItem>
-                    <SelectItem value="necklaces">Necklaces</SelectItem>
+                    <SelectItem value="watch">Watches</SelectItem>
+                    <SelectItem value="bracelet">Bracelets</SelectItem>
+                    <SelectItem value="necklace">Necklaces</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
